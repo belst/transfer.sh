@@ -1,4 +1,13 @@
-# transfer.sh [![Go Report Card](https://goreportcard.com/badge/github.com/dutchcoders/transfer.sh)](https://goreportcard.com/report/github.com/dutchcoders/transfer.sh) [![Docker pulls](https://img.shields.io/docker/pulls/dutchcoders/transfer.sh.svg)](https://hub.docker.com/r/dutchcoders/transfer.sh/) [![Build Status](https://github.com/dutchcoders/transfer.sh/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/dutchcoders/transfer.sh/actions/workflows/test.yml?query=branch%3Amain)
+# Policy on providing or accepting a fix for a Vulnerability
+
+Any vulnerability discovered through LLM analysis, or other equivalent fashion, is totally up to my discretion to be fixed or a fix for it to be accepted. People relying to such technologies for finding vulnerabilities are the only people holding liabilities for eventually dooming the project for a vulnerability that won't be fixed. So, FYI, just behave and don't rush exploiting world resources to be sure a service will run forever unflawed, when no more humankind will be left to actually use the service: I'm not going to be an accomplice of any "lemmings" frenzy around here.
+
+# [SECURITY WARNING](https://github.com/dutchcoders/transfer.sh/issues/670)
+
+IP filter and HTTP auth bypass via unauthenticated X-Forwarded-For header spoofing
+
+
+# transfer.sh [![Docker pulls](https://img.shields.io/docker/pulls/dutchcoders/transfer.sh.svg)](https://hub.docker.com/r/dutchcoders/transfer.sh/) [![Build Status](https://github.com/dutchcoders/transfer.sh/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/dutchcoders/transfer.sh/actions/workflows/test.yml?query=branch%3Amain)
 
 Easy and fast file sharing from the command-line. This code contains the server with everything you need to create your own instance.
 
@@ -18,7 +27,7 @@ The two are anyway unrelated, and the repo is not the place to direct requests a
 
 No third-party public installation of the software in the repo will be advertised or mentioned in the repo itself, for security reasons.
 
-The official position of me, @aspacca, as maintainer of the repo, is that if you want to use the software you should host your own installation.
+The official position of me, @francescayeye, as maintainer of the repo, is that if you want to use the software you should host your own installation.
 
 <br />
 
@@ -196,6 +205,7 @@ aws-secret-key | aws access key                                                 
 bucket | aws bucket                                                                                 |                               | BUCKET                        |
 s3-endpoint | Custom S3 endpoint.                                                                   |                               | S3_ENDPOINT                   |
 s3-region | region of the s3 bucket                                                                 | eu-west-1                     | S3_REGION                     |
+s3-credentials-type | S3 credential mode (`legacy` or `default-sdk-credential-chain`)                      | legacy                        | S3_CREDENTIALS_TYPE           |
 s3-no-multipart | disables s3 multipart upload                                                      | false                         | S3_NO_MULTIPART               |
 s3-path-style | Forces path style URLs, required for Minio.                                         | false                         | S3_PATH_STYLE                 |
 storj-access | Access for the project                                                               |                               | STORJ_ACCESS                  |
@@ -270,7 +280,7 @@ docker run --publish 8080:8080 dutchcoders/transfer.sh:latest --provider local -
 
 ### No root
 
-The `-noroot` tags indicate image builds that run with least priviledge to reduce the attack surface might an application get compromised.
+The `-noroot` tags indicate image builds that run with least privilege to reduce the attack surface might an application get compromised.
 
 > [!NOTE]
 > Using `-noroot` is **recommended**
@@ -334,6 +344,12 @@ For the usage with a AWS S3 Bucket, you just need to specify the following optio
 - aws-secret-key _(either via flag or environment variable `AWS_SECRET_KEY`)_
 - bucket _(either via flag or environment variable `BUCKET`)_
 - s3-region _(either via flag or environment variable `S3_REGION`)_
+
+The `legacy` credential type is the default and requires both static credential options.
+To use the AWS SDK default credential chain, explicitly set
+`--s3-credentials-type default-sdk-credential-chain` (or
+`S3_CREDENTIALS_TYPE=default-sdk-credential-chain`). The SDK chain supports environment credentials, shared AWS
+configuration files, ECS task roles, EC2 instance profiles, and EKS IRSA.
 
 If you specify the s3-region, you don't need to set the endpoint URL since the correct endpoint will used automatically.
 
@@ -610,7 +626,7 @@ Contributions are welcome.
 
 ## Maintainers
 
-- **Andrea Spacca**
+- **Francesca Schicchera**
 - **Stefan Benten**
 
 <br />
